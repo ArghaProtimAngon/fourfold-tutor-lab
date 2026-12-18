@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Connect Four against a tutor and measure how different opponents help a simulated learner improve.">
+  <title>Fourfold — Connect Four Tutor Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#play" aria-label="Fourfold home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>fourfold<span class="brand-period">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#play" data-view="play" aria-current="page">Play</a>
+        <a href="#lab" data-view="lab">Experiment lab</a>
+      </nav>
+      <span class="header-tag">Connect Four research</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="play" aria-labelledby="play-heading">
+      <div class="page-intro">
+        <p class="eyebrow"><span></span> PLAY THE TUTOR</p>
+        <h1 id="play-heading">Every move<br>has a <em>lesson.</em></h1>
+        <p class="intro-copy">Play Connect Four against an AI tutor. Spot threats, try a different opponent, and see how your game changes.</p>
+      </div>
+      <div class="arena">
+        <section class="game-card" aria-label="Connect Four board">
+          <div class="game-top">
+            <div><p class="eyebrow">GAME BOARD</p><h2 id="game-status" role="status">Your turn</h2></div>
+            <div class="game-count"><span id="move-count">00</span><span> MOVES</span></div>
+          </div>
+          <div id="board" class="board" role="group" aria-label="Drop a disc into a column"></div>
+          <div class="game-bottom">
+            <div class="legend"><span><i class="disc player"></i> You</span><span><i class="disc opponent"></i> Tutor</span></div>
+            <span class="keyboard-tip">Use keys 1–7 to drop a disc</span>
+          </div>
+        </section>
+        <aside class="sidebar" aria-label="Game controls">
+          <section class="panel settings">
+            <h2>Match settings</h2>
+            <label for="opponent">Opponent</label>
+            <select id="opponent">
+              <option value="visible">Visible-threat tutor</option>
+              <option value="baseline">Standard minimax</option>
+              <option value="random">Random opponent</option>
+              <option value="evolved" disabled>Evolved tutor</option>
+            </select>
+            <p id="opponent-description" class="small">Looks for clear threats among moves with similar evaluations.</p>
+            <label for="first-player">First move</label>
+            <select id="first-player"><option value="1">You</option><option value="2">Tutor</option></select>
+            <button id="reset" class="button secondary" type="button">New game</button>
+          </section>
+          <section class="panel coach">
+            <p class="eyebrow">COACH NOTES</p>
+            <h2 id="coach-title">START IN THE CENTER</h2>
+            <p id="coach-note" class="small">The middle column gives your discs more ways to connect four.</p>
+            <button id="hint" class="button hint" type="button">Show a hint</button>
+          </section>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>Fourfold</span><a href="#lab">Explore the experiment</a></footer>
+    </section>
+    <section id="lab" aria-labelledby="lab-heading" hidden>
+      <div class="page-intro">
+        <p class="eyebrow"><span></span> EXPERIMENT LAB</p>
+        <h1 id="lab-heading">Can a strong<br>AI <em>teach?</em></h1>
+        <p class="intro-copy">Evolve Connect Four tutors and compare playing strength with how much a simulated learner improves.</p>
+      </div>
+      <div class="arena lab-layout">
+        <section class="panel results">
+          <div class="section-title"><div><p class="eyebrow">NSGA-II</p><h2>Strength vs. teaching</h2></div><button id="download" class="button secondary compact" type="button" disabled>Export JSON</button></div>
+          <div id="plot" class="plot-frame"></div>
+          <div id="result-detail" class="result-detail" aria-live="polite">Run the experiment to compare tutor policies.</div>
+          <div id="result-table"></div>
+        </section>
+        <aside class="sidebar">
+          <section class="panel settings">
+            <h2>Run experiment</h2>
+            <p class="small">The quick run evolves 50 policies. Each policy trains three fresh learners for 36 games each.</p>
+            <label for="seed">Random seed</label>
+            <input id="seed" type="number" min="0" max="4294967295" value="4242" step="1" required>
+            <button id="run" class="button primary" type="button">Run quick experiment</button>
+            <div id="progress-wrap" hidden><progress id="progress" max="4" value="0"></progress><button id="cancel" class="button secondary compact" type="button">Cancel</button></div>
+            <p id="run-status" class="small" role="status"></p>
+          </section>
+          <section class="panel methodology">
+            <h2>How it’s measured</h2>
+            <p><strong>Strength.</strong> One point for a win and half a point for a draw against benchmark bots.</p>
+            <p><strong>Teaching.</strong> Change in the average of learner win rate and optimal move rate on solved endgames.</p>
+            <p><strong>Final check.</strong> Finalists face fresh openings, a reserved benchmark bot, and a different learner. Eligible policies score within five percentage points of the baseline.</p>
+          </section>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>Fourfold</span><a href="#play">Back to the board</a></footer>
+    </section>
+  </main>
+</body>
+</html>

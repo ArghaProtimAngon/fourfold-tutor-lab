@@ -1,0 +1,6 @@
+.vercel/
+fourfold-results*.json
+node_modules/
+.env
+.env.*
+~$*.docx
